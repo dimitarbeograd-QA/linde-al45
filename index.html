@@ -833,6 +833,40 @@ button, a, .zoom-btn, .cat-row, .parts-bar-header,
   touch-action: auto !important;
 }
 
+/* ── RESPONSIVE: tablet / phone / landscape ── */
+/* Каталогът да може да се превърти под плаващия BG/EN превключвател */
+.catalog-table-wrap { padding-bottom: 48px; }
+
+/* Таблет (портрет и пейзаж) */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .parts-bar.expanded { max-height: 42vh; }
+  .cat-td { padding-top: 8px; padding-bottom: 8px; font-size: 12px; }
+}
+
+/* Телефон (портрет) */
+@media (max-width: 600px) {
+  header { gap: 6px; }
+  .header-title { font-size: 12px; }
+  .parts-bar.expanded { max-height: 46vh; }
+  .cat-td { padding: 8px 4px 8px 6px; font-size: 12px; }
+  .cat-td:not(.cat-td-pos):not(.cat-td-pn):not(.cat-td-qty) { white-space: normal; line-height: 1.25; }
+  .zoom-hint { display: none; }
+  #langSwitch { left: auto !important; right: 8px !important; bottom: 8px !important; }
+}
+
+/* Нисък екран в пейзаж (телефон/малък таблет): схема вляво, каталог вдясно */
+@media (orientation: landscape) and (max-height: 520px) {
+  .app-body { flex-direction: row; }
+  .diagram-wrap { flex: 1 1 58%; min-width: 0; }
+  .parts-bar, .parts-bar.expanded {
+    flex: 0 0 42%; max-height: none; min-width: 0;
+    border-top: none; border-left: 2px solid var(--border);
+  }
+  .parts-bar:not(.expanded) { flex: 0 0 auto; align-self: flex-end; width: 42%; }
+  .cat-td { padding: 6px 4px 6px 6px; }
+  .zoom-hint { display: none; }
+}
+
 @media print {
   * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
   body { background: #fff !important; color: #000 !important; }
