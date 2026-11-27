@@ -1377,6 +1377,624 @@ button, a, .zoom-btn, .cat-row, .parts-bar-header,
   </div>
 </div>
 
+<script id="i18n-en">
+/* ===== English language support (BG/EN) =====
+   Runtime translation layer: the app keeps its Bulgarian source strings; when EN is
+   selected, visible text and attributes are translated through a dictionary.
+   Language choice is stored in localStorage ("linde_lang"); the default is Bulgarian. Switching reloads the page (simple and predictable). */
+(function(){
+  var DICT = {
+"(аз)": "(me)",
+"linde parts — система за резервни части": "Linde Parts — spare parts system",
+"paste json масив от части — или остави празно": "Paste JSON array of parts — or leave empty",
+"pinch или +/− за zoom": "Pinch or +/− to zoom",
+"sleeve (само за монтаж)": "Sleeve (for assembly only)",
+"авг": "Aug",
+"авто": "Auto",
+"администратор": "Administrator",
+"активен": "Active",
+"алт.": "Alt.",
+"алт. №": "Alt. no.",
+"алтернативен": "Alternative",
+"апр": "Apr",
+"баркод": "Barcode",
+"баркод скенер": "Barcode scanner",
+"баркода": "barcode",
+"баркодове": "Barcodes",
+"без": "None",
+"без отк": "No QC",
+"без поръчка": "No order",
+"без части": "No parts",
+"библиотеката се зарежда… опитай отново след секунда.": "The library is loading… try again in a second.",
+"бр": "Qty",
+"бр.": "pcs",
+"бр. зачислени от техник": "pcs allocated by technician",
+"бр. поръчани": "pcs ordered",
+"бр. пристигнали": "pcs arrived",
+"брой мостове": "Number of axles",
+"бройки за 1 мост": "Quantity per 1 axle",
+"бърз вход (тест)": "Quick sign-in (test)",
+"бял": "White",
+"в поръчки": "In orders",
+"в хедъра": "in the header",
+"вече е добавена в поръчката": "is already added to the order",
+"вие": "You",
+"вие:": "You:",
+"виж поръчка": "View order",
+"виж поръчката": "View the order",
+"висящи": "Pending",
+"влачи за движение": "drag to move",
+"всички": "All",
+"всички готови": "All ready",
+"всички поръчки": "All orders",
+"всички потребители": "All users",
+"всички приоритети": "All priorities",
+"всички прочетени": "All read",
+"всички части са отчетени": "All parts are reported",
+"вход": "Sign in",
+"въведи наименование": "Enter a name",
+"въведи номер на пакета": "Enter the package number",
+"въведи номер на поръчка": "Enter the order number",
+"въведи номер поръчка или номер мост": "Enter an order number or axle number",
+"генерирано": "Generated",
+"готов": "Ready",
+"готов за експедиция": "Ready for dispatch",
+"готови": "Ready",
+"готово": "Done",
+"грешка в": "Error in",
+"грешка при достъп до камерата. провери разрешенията.": "Camera access error. Check the permissions.",
+"грешка при зареждане на частите": "Error loading the parts",
+"грешка при сканиране": "Scanning error",
+"групов чат": "Group chat",
+"дата": "Date",
+"дек": "Dec",
+"демо режим": "Demo mode",
+"детайл": "Detail",
+"детайла": "parts",
+"дефект.": "Defect.",
+"дефектовка": "Defect assessment",
+"директно съобщение": "Direct message",
+"добавена": "added",
+"добавена: поз.": "Added: Pos.",
+"добави": "Add",
+"добави баркодове от различни производители": "Add barcodes from different manufacturers",
+"добави забележка": "Add note",
+"добави избраните": "Add selected",
+"добави или": "Add or",
+"добави нова схема": "Add new diagram",
+"добре дошли": "Welcome",
+"доставен": "Delivered",
+"експедиция": "Dispatch",
+"експедиция — пакети": "Dispatch — Packages",
+"жълт": "Yellow",
+"за": "for",
+"за изход": "to sign out",
+"за рециклиране": "For recycling",
+"забележка": "Note",
+"забележка (незадължително)": "Note (optional)",
+"забележка от техника": "Technician's note",
+"забележка…": "Note…",
+"забележки": "Notes",
+"забележки / замени": "Notes / Replacements",
+"забележки и замени": "Notes and replacements",
+"забележки от отк проверката (незадължително)…": "QC inspection notes (optional)…",
+"забележки от техника": "Technician's notes",
+"завършена": "Completed",
+"завършени": "Completed",
+"заглавна информация": "Header information",
+"задна": "rear",
+"задна ос": "Rear axle",
+"заменя с": "Replaces with",
+"заменя се с": "Replaced by",
+"запазено": "Saved",
+"запази": "Save",
+"запази пакет": "Save package",
+"запис на поръчка": "Save order",
+"зареждане": "Loading",
+"зареждане на камерата…": "Loading the camera…",
+"зареждане на камери…": "Loading cameras…",
+"затвори": "Close",
+"зачислена": "Allocated",
+"зачислена часть": "Part allocated",
+"зачислена: поз.": "Allocated: Pos.",
+"зачислено": "Allocated",
+"зачисли": "Allocate",
+"зачисли пристигнала": "Allocate arrived",
+"зелен": "Green",
+"избери изображение(я)": "Select image(s)",
+"избери координата за позиция": "Select coordinate for position",
+"избери нов статус": "Select new status",
+"избери поръчка за споделяне": "Select an order to share",
+"избери схема": "Select diagram",
+"избери схема за да заредиш частите": "Select a diagram to load the parts",
+"избери тип мост": "Select axle type",
+"избери части": "Select parts",
+"избран": "Selected",
+"избрани поръчки": "Selected orders",
+"известия": "Notifications",
+"изпратен": "Dispatched",
+"изпратена": "Dispatched",
+"изпратена към техник": "dispatched to technician",
+"изпратена от": "Dispatched by",
+"изтрий": "Delete",
+"изтрий тази поръчка?": "Delete this order?",
+"изтрий тази схема?": "Delete this diagram?",
+"изтрит потребител": "Deleted user",
+"изтрита": "Deleted",
+"изтрита схема": "Deleted diagram",
+"изход": "Sign out",
+"изход / смяна на акаунт": "Sign out / Switch account",
+"изчакв.": "Waiting",
+"изчакване": "Waiting",
+"изчисти цвят": "Clear color",
+"или": "or",
+"или въведи номера ръчно…": "Or enter the number manually…",
+"или поз.": "or Pos.",
+"интерактивна схема": "Interactive diagram",
+"информация за позицията": "Position information",
+"история": "History",
+"история на промените": "Change history",
+"камера": "Camera",
+"каталог": "Catalog",
+"каталог на детайлите": "Parts catalog",
+"качествен контрол": "Quality control",
+"кол.": "Qty",
+"количество": "Quantity",
+"координат(и)": "coordinate(s)",
+"координати": "Coordinates",
+"координати на схемата": "Coordinates on the diagram",
+"кормилна ос": "Steering axle",
+"корпус/цилиндър": "Housing/Cylinder",
+"кръстосан": "cross-reference",
+"към техник": "To technician",
+"лилав": "Purple",
+"липсват": "missing",
+"лупа": "Magnifier",
+"лупа — разгледай схемата": "Magnifier — inspect the diagram",
+"м.": "Ax.",
+"май": "May",
+"мар": "Mar",
+"маркирай за рециклиране": "Mark for recycling",
+"маркирай като пристигнала": "Mark as arrived",
+"маркирана за рециклиране": "marked for recycling",
+"маркировка": "Marking",
+"масив": "array",
+"мести номера": "Move numbers",
+"мост": "Axle",
+"мостове": "axles",
+"моят профил": "My profile",
+"на каталога": "of the catalog",
+"на схемата": "on the diagram",
+"на този хостинг няма сървър, затова входът е само за преглед. акаунти": "there is no server on this host, so sign-in is for viewing only. Accounts",
+"наблюдател": "Observer",
+"назад към експедицията": "Back to dispatch",
+"назад към известията": "Back to notifications",
+"наименование": "Name",
+"налична / пристигнала": "Available / Arrived",
+"налични части": "Available parts",
+"намали": "Zoom out",
+"намерени": "Found",
+"намерени части": "Parts found",
+"напиши забележка…": "Write a note…",
+"напиши съобщение…": "Write a message…",
+"напр.": "e.g.",
+"напр. доставена частично…": "e.g. delivered partially…",
+"напр. задна ос": "e.g. Rear axle",
+"напр. сервиз лом — партида юни": "e.g. Lom Service — June batch",
+"насочи камерата към баркода": "Point the camera at the barcode",
+"насочи камерата към баркода…": "Point the camera at the barcode…",
+"не е намерена незачислена часть за": "No unallocated part found for",
+"не е намерено": "Not found",
+"не е намерено в активни поръчки": "Not found in active orders",
+"не преминал": "Not passed",
+"не преминали": "Not passed",
+"никога": "never",
+"нов": "New",
+"нов пакет": "New package",
+"нов потребител": "New user",
+"нова": "New",
+"нова парола": "New password",
+"нова поръчка": "New order",
+"нова проверка": "New check",
+"нови поръчки за приемане": "New orders to accept",
+"ново": "NEW",
+"ное": "Nov",
+"номер": "Number",
+"номер мост": "Axle number",
+"номер мост (сериен №)": "Axle number (serial no.)",
+"номер мост (шаси)": "Axle number (chassis)",
+"номер поръчка": "Order number",
+"нормален": "Normal",
+"нужно": "needed",
+"няма добавени баркодове": "No barcodes added",
+"няма добавени части": "No parts added",
+"няма добавени части. натисни": "No parts added. Press",
+"няма записи": "No records",
+"няма зачислени части за тази поръчка.": "No allocated parts for this order.",
+"няма известия": "No notifications",
+"няма история": "No history",
+"няма координати — натисни": "No coordinates — press",
+"няма намерени части": "No parts found",
+"няма пакети": "No packages",
+"няма пакети. натисни": "No packages. Press",
+"няма поръчки": "No orders",
+"няма поръчки за избрания филтър": "No orders for the selected filter",
+"няма поръчки за показване.": "No orders to show.",
+"няма резултати": "No results",
+"няма съобщения. напиши първото!": "No messages. Write the first one!",
+"няма части в схемата. избери схема първо.": "There are no parts in the diagram. Select a diagram first.",
+"общо": "Total",
+"общо мостове": "Total axles",
+"общо поръчки": "Total orders",
+"одит лог": "Audit log",
+"окт": "Oct",
+"описание": "Description",
+"описание (незадължително)": "Description (optional)",
+"описание / получател": "Description / Recipient",
+"описание на ремонта": "Repair description",
+"опишете дефекта и извършените дейности…": "Describe the defect and the work performed…",
+"опишете дефекта или причината за поръчката…": "Describe the defect or the reason for the order…",
+"оранжев": "Orange",
+"основен": "Main",
+"остави": "leave",
+"от": "from",
+"отвори първо поръчка за редакция, след това сканирай.": "Open an order for editing first, then scan.",
+"отк": "QC",
+"отк не преминал": "QC not passed",
+"отк ок": "QC OK",
+"отк преминал": "QC passed",
+"отк провал": "QC failed",
+"отк проверки": "QC checks",
+"отк — история на проверките": "QC — Inspection history",
+"отк — качествен контрол": "QC — Quality Control",
+"отказ": "Cancel",
+"открит": "Found",
+"отменено": "cancelled",
+"отменено зачисляване": "Allocation cancelled",
+"отчетен като завършен от техника": "Reported as completed by the technician",
+"отчетена като завършена от техник": "reported as completed by technician",
+"отчетени": "Reported",
+"пак": "PCK",
+"пак-202506-001": "PCK-202506-001",
+"пакет": "Package",
+"пакет за експедиция": "Dispatch package",
+"пакет.": "package.",
+"пакети": "Packages",
+"пакети за експедиция": "Dispatch packages",
+"парола": "Password",
+"парола (мин. 6 символа)": "Password (min. 6 characters)",
+"печат": "Print",
+"по-2024-001": "PO-2024-001",
+"по-202506-001": "PO-202506-001",
+"по-късно": "Later",
+"побери": "Fit",
+"повтори новата парола": "Repeat the new password",
+"подготвя се": "Preparing",
+"подробна информация": "Detailed information",
+"подробно": "Details",
+"поз.": "Pos.",
+"позиции": "positions",
+"позиция": "Position",
+"покажи": "Show",
+"покажи зони": "Show zones",
+"покажи на схема": "Show on diagram",
+"покажи на схемата": "Show on the diagram",
+"поръчана": "Ordered",
+"поръчана / чака": "Ordered / Waiting",
+"поръчани": "Ordered",
+"поръчани / чакат": "Ordered / Waiting",
+"поръчка": "Order",
+"поръчка в хедъра (незадължително)": "Order in header (optional)",
+"поръчка — техник": "Order — Technician",
+"поръчки": "Orders",
+"поръчки в пакета": "Orders in package",
+"поръчки по месеци": "Orders by month",
+"поръчки с отк проверки": "Orders with QC checks",
+"последна промяна": "Last change",
+"последни поръчки": "Recent orders",
+"потвърди": "Confirm",
+"потвърди завършване": "Confirm completion",
+"потребители": "Users",
+"потребителско име": "Username",
+"празно": "empty",
+"преглед": "View",
+"преглед преди печат": "Print preview",
+"преди": "before",
+"предишна позиция": "Previous position",
+"премахнато рециклиране": "recycling removed",
+"премахни рециклиране": "Remove recycling",
+"преминал": "Passed",
+"преминали": "Passed",
+"при първи вход": "On first sign-in",
+"при първи вход: admin / admin123": "On first sign-in: admin / admin123",
+"приемам": "Accept",
+"приета от техник": "accepted by technician",
+"приключи ремонта": "Finish repair",
+"принт": "Print",
+"принтирай": "Print",
+"приоритет": "Priority",
+"пристигна": "Arrived",
+"пристигнала": "Arrived",
+"пристигнали": "Arrived",
+"пристигнали бройки": "Arrived quantity",
+"причина за рециклиране…": "Reason for recycling…",
+"производител / описание (напр.": "Manufacturer / description (e.g.",
+"производители": "manufacturers",
+"промени статус": "Change status",
+"промяна на количество": "quantity change",
+"пълно име": "Full name",
+"работи": "Working",
+"работи се": "In progress",
+"различни": "different",
+"редактирай": "Edit",
+"редактирай пакет": "Edit package",
+"редактирай поръчка": "Edit order",
+"редактирай схема": "Edit diagram",
+"редактор": "Editor",
+"редакция на часть": "Edit part",
+"режим на местене — влачи числата": "Move mode — drag the numbers",
+"режим: зачисляване — сканирай": "Mode: ALLOCATE — scan",
+"режим: търсене — сканирай за намиране на часть": "Mode: SEARCH — scan to find a part",
+"резервни части": "Spare parts",
+"ремонт": "Repair",
+"ремонт завършен": "Repair completed",
+"ремонтът е завършен": "Repair completed",
+"ремонтът е завършен и отчетен от техника.": "The repair is completed and reported by the technician.",
+"ремонтът е завършен — отчети": "Repair completed — Report",
+"реф.": "Ref.",
+"реф. №": "Ref. no.",
+"референтен": "Reference",
+"референтен номер": "Reference number",
+"рециклиране": "recycling",
+"рециклирани": "Recycled",
+"ротация": "Rotation",
+"ръчно": "Manual",
+"с рециклирани": "With recycled",
+"само преглед": "View only",
+"само чакащи части": "Waiting parts only",
+"сеп": "Sep",
+"сервизен техник": "Service technician",
+"син": "Blue",
+"система за резервни части": "Spare parts system",
+"скен": "Scan",
+"скенер": "Scanner",
+"скенер.": "scanner.",
+"скрол за": "scroll for",
+"следваща позиция": "Next position",
+"следене на части": "Parts tracking",
+"следене на части по поръчки": "Parts tracking by order",
+"смени паролата": "Change password",
+"смени статус": "Change status",
+"смяна на парола": "Change password",
+"смяна на статус": "Change status",
+"спешен": "Urgent",
+"спешни": "Urgent",
+"сподели поръчка": "Share order",
+"статистика": "Statistics",
+"статистика поръчки": "Order statistics",
+"статус": "Status",
+"страниц": "page",
+"страница": "Page",
+"страници": "pages",
+"схема": "Diagram",
+"схема(и) — избери една или повече снимки": "Diagram(s) — select one or more images",
+"схемата няма заредени части.": "The diagram has no parts loaded.",
+"схеми": "Diagrams",
+"създай поръчка": "Create order",
+"тази позиция не е в активни поръчки": "This position is not in active orders",
+"тази позиция не е част от поръчка": "This position is not part of an order",
+"тапни позиция за зачисляване": "Tap a position to allocate",
+"текущ": "current",
+"текуща парола": "Current password",
+"техник": "Technician",
+"техник отмени зачисляване": "technician cancelled allocation",
+"тип мост": "Axle type",
+"тип мост (схема-шаблон)": "Axle type (diagram template)",
+"тип мост / схема": "Axle type / Diagram",
+"този баркод вече е добавен": "This barcode is already added",
+"търси": "Search",
+"търси в историята…": "Search history…",
+"търси по мост, поръчка…": "Search by axle, order…",
+"търси по номер или наименование…": "Search by number or name…",
+"търси по позиция, номер или описание…": "Search by position, number or description…",
+"търси по позиция, номер, описание…": "Search by position, number, description…",
+"търси поръчка, мост, описание…": "Search order, axle, description…",
+"търся": "Searching",
+"увеличи": "Zoom in",
+"управление поръчки": "Order management",
+"файл(а) избрани": "file(s) selected",
+"фев": "Feb",
+"фенерчето не се поддържа от тази камера": "The flashlight is not supported by this camera",
+"хедъра": "header",
+"цвят мост": "Axle color",
+"цвят на моста": "Axle color",
+"цвят на поръчката": "Order color",
+"цвят на поръчката (визуализация на схема)": "Order color (diagram visualization)",
+"цвят поръчка": "Order color",
+"цилиндър/корпус": "Cylinder/Housing",
+"цъкни върху схемата": "Click on the diagram",
+"цъкни за промяна": "Click to change",
+"цъкни точно върху числото": "Click exactly on the number",
+"ч.": "parts",
+"чака": "Waiting",
+"чака части": "Waiting for parts",
+"чакат": "Waiting",
+"чакат части": "Waiting for parts",
+"чакащи": "Waiting",
+"част": "Part",
+"част зачислена": "Part allocated",
+"части": "Parts",
+"части в каталога": "parts in catalog",
+"части за рециклиране": "Parts for recycling",
+"части пристигнали": "parts arrived",
+"частично": "Partially",
+"частично отчетени": "Partially reported",
+"часть": "part",
+"чат": "Chat",
+"червен": "Red",
+"черен": "Black",
+"юли": "Jul",
+"юни": "Jun",
+"яну": "Jan"
+};
+  var LANG = 'bg';
+  try {
+    LANG = localStorage.getItem('linde_lang') || 'bg';
+  } catch(e) { LANG = 'bg'; }
+  window.LINDE_LANG = LANG;
+  document.documentElement.lang = LANG;
+
+  window.setLang = function(l){
+    try { localStorage.setItem('linde_lang', l); } catch(e){}
+    location.reload();
+  };
+
+  function ensureSwitch(){
+    if (document.getElementById('langSwitch')) return;
+    var box = document.createElement('div');
+    box.id = 'langSwitch';
+    box.setAttribute('translate','no');
+    box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:100000;display:flex;gap:2px;' +
+      'background:rgba(20,22,30,.92);border:1px solid #333750;border-radius:8px;padding:2px;font:700 11px system-ui,sans-serif;';
+    ['bg','en'].forEach(function(l){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = l.toUpperCase();
+      b.setAttribute('aria-label', l === 'bg' ? 'Български' : 'English');
+      b.setAttribute('data-lang', l);
+      b.style.cssText = 'border:none;border-radius:6px;padding:5px 9px;cursor:pointer;font:inherit;' +
+        (l === LANG ? 'background:#e8001a;color:#fff;' : 'background:transparent;color:#9aa0b4;');
+      b.onclick = function(){ if (l !== LANG) window.setLang(l); };
+      box.appendChild(b);
+    });
+    document.body.appendChild(box);
+  }
+  if (document.body) ensureSwitch();
+  else document.addEventListener('DOMContentLoaded', ensureSwitch);
+
+  if (LANG !== 'en') return;   // Bulgarian = original strings, nothing else to do
+
+  var KEYS = Object.keys(DICT).sort(function(a,b){ return b.length - a.length; });
+  var esc = function(s){ return s.replace(/[.*+?^${}()|[\]\\\/]/g, '\\$&'); };
+  var RE = new RegExp('(?<![\\p{L}\\p{N}])(?:' + KEYS.map(esc).join('|') + ')(?![\\p{L}])', 'giu');
+  var CYR = /[Ѐ-ӿ]/;
+
+  function tr(str){
+    if (!str || !CYR.test(str)) return str;
+    return str.replace(RE, function(m){
+      var out = DICT[m.toLowerCase()];
+      if (out === undefined) return m;
+      if (m.length > 1 && m === m.toUpperCase() && m !== m.toLowerCase()) return out.toUpperCase();
+      var f = m.charAt(0);
+      if (f !== f.toLowerCase() && out.charAt(0) === out.charAt(0).toLowerCase()) {
+        return out.charAt(0).toUpperCase() + out.slice(1);
+      }
+      return out;
+    });
+  }
+  window.trEN = tr;
+
+  var SKIP = {SCRIPT:1, STYLE:1, NOSCRIPT:1};
+  var NOTEXT = {SCRIPT:1, STYLE:1, NOSCRIPT:1, TEXTAREA:1};
+  var ATTRS = ['placeholder','title','aria-label','alt','value'];
+
+  function fixAttrs(el){
+    if (!el || el.nodeType !== 1 || SKIP[el.tagName]) return;
+    for (var i = 0; i < ATTRS.length; i++) {
+      var a = ATTRS[i];
+      if (a === 'value' && !(el.tagName === 'INPUT' && /^(button|submit|reset)$/i.test(el.type))) continue;
+      var v = el.getAttribute && el.getAttribute(a);
+      if (v && CYR.test(v)) { var t = tr(v); if (t !== v) el.setAttribute(a, t); }
+    }
+  }
+  function walk(root){
+    if (!root) return;
+    if (root.nodeType === 3) { fixText(root); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+    if (root.nodeType === 1) { if (SKIP[root.tagName]) return; fixAttrs(root); }
+    var tw = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        if (n.nodeType === 1 && SKIP[n.tagName]) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var n;
+    while ((n = tw.nextNode())) {
+      if (n.nodeType === 3) fixText(n); else fixAttrs(n);
+    }
+  }
+  function fixText(node){
+    var p = node.parentNode;
+    if (p && NOTEXT[p.tagName]) return;
+    var v = node.nodeValue;
+    if (v && CYR.test(v)) { var t = tr(v); if (t !== v) node.nodeValue = t; }
+  }
+
+  var pending = false, queue = [];
+  function flush(){
+    pending = false;
+    var q = queue; queue = [];
+    for (var i = 0; i < q.length; i++) walk(q[i]);
+  }
+  var mo = new MutationObserver(function(muts){
+    for (var i = 0; i < muts.length; i++) {
+      var m = muts[i];
+      if (m.type === 'childList') {
+        for (var j = 0; j < m.addedNodes.length; j++) queue.push(m.addedNodes[j]);
+      } else if (m.type === 'characterData') {
+        queue.push(m.target);
+      } else if (m.type === 'attributes') {
+        fixAttrs(m.target);
+      }
+    }
+    if (queue.length && !pending) { pending = true; (window.requestAnimationFrame || setTimeout)(flush); }
+  });
+  function start(){
+    document.title = tr(document.title);
+    walk(document.body || document.documentElement);
+    mo.observe(document.documentElement, {
+      childList: true, subtree: true, characterData: true,
+      attributes: true, attributeFilter: ['placeholder','title','aria-label','alt','value']
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+
+  // Native dialogs
+  ['alert','confirm','prompt'].forEach(function(fn){
+    var orig = window[fn];
+    window[fn] = function(msg){
+      var a = Array.prototype.slice.call(arguments);
+      if (typeof a[0] === 'string') a[0] = tr(a[0]);
+      if (fn === 'prompt' && typeof a[1] === 'string') a[1] = tr(a[1]);
+      return orig.apply(window, a);
+    };
+  });
+
+  // Dates/times: 'bg' locale -> English (UK) format
+  ['toLocaleString','toLocaleDateString','toLocaleTimeString'].forEach(function(fn){
+    var orig = Date.prototype[fn];
+    Date.prototype[fn] = function(loc){
+      var a = Array.prototype.slice.call(arguments);
+      if (a[0] === 'bg') a[0] = 'en-GB';
+      return orig.apply(this, a);
+    };
+  });
+
+  // Print windows are separate documents written via document.write
+  var origOpen = window.open;
+  window.open = function(){
+    var w = origOpen.apply(window, arguments);
+    try {
+      if (w && w.document) {
+        var ow = w.document.write.bind(w.document);
+        w.document.write = function(h){ return ow(typeof h === 'string' ? tr(h) : h); };
+      }
+    } catch(e){}
+    return w;
+  };
+})();
+</script>
 <script>
 // ── PARTS DATA ──
 const parts = [
