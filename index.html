@@ -834,9 +834,6 @@ button, a, .zoom-btn, .cat-row, .parts-bar-header,
 }
 
 /* ── RESPONSIVE: tablet / phone / landscape ── */
-/* Каталогът да може да се превърти под плаващия BG/EN превключвател */
-.catalog-table-wrap { padding-bottom: 48px; }
-
 /* Таблет (портрет и пейзаж) */
 @media (min-width: 601px) and (max-width: 1100px) {
   .parts-bar.expanded { max-height: 42vh; }
@@ -851,7 +848,6 @@ button, a, .zoom-btn, .cat-row, .parts-bar-header,
   .cat-td { padding: 8px 4px 8px 6px; font-size: 12px; }
   .cat-td:not(.cat-td-pos):not(.cat-td-pn):not(.cat-td-qty) { white-space: normal; line-height: 1.25; }
   .zoom-hint { display: none; }
-  #langSwitch { left: auto !important; right: 8px !important; bottom: 8px !important; }
 }
 
 /* Нисък екран в пейзаж (телефон/малък таблет): схема вляво, каталог вдясно */
@@ -1883,13 +1879,38 @@ button, a, .zoom-btn, .cat-row, .parts-bar-header,
     location.reload();
   };
 
+  // На login екрана превключвателят е горе вдясно; след вход се мести в менюто ⋮
+  var FLOAT_CSS = 'position:fixed;right:8px;top:8px;z-index:100000;display:flex;gap:2px;' +
+    'background:rgba(20,22,30,.92);border:1px solid #333750;border-radius:8px;padding:2px;font:700 11px system-ui,sans-serif;';
+  var MENU_CSS = 'display:flex;gap:2px;justify-content:center;margin:8px 14px;padding:2px;' +
+    'background:var(--surface);border:1px solid var(--border);border-radius:8px;font:700 12px system-ui,sans-serif;';
+  function placeSwitch(){
+    var box = document.getElementById('langSwitch'); if (!box) return;
+    var ov = document.getElementById('loginOverlay');
+    var dd = document.getElementById('headerDropdown');
+    var onLogin = ov && getComputedStyle(ov).display !== 'none';
+    var card = onLogin ? ov.firstElementChild : null;
+    if (card) {
+      box.style.cssText = 'display:flex;gap:2px;width:120px;margin:0 0 16px auto;padding:2px;' +
+        'background:#262a3a;border:1px solid #333750;border-radius:8px;font:700 12px system-ui,sans-serif;';
+      if (box.parentNode !== card) card.insertBefore(box, card.firstChild);
+      Array.prototype.forEach.call(box.children, function(b){ b.style.flex = '1'; b.style.padding = '6px 10px'; });
+    } else if (!dd) {
+      box.style.cssText = FLOAT_CSS;
+      if (box.parentNode !== document.body) document.body.appendChild(box);
+    } else {
+      box.style.cssText = MENU_CSS;
+      if (box.parentNode !== dd) dd.insertBefore(box, dd.firstChild);
+      Array.prototype.forEach.call(box.children, function(b){ b.style.flex = '1'; b.style.padding = '8px 10px'; });
+    }
+  }
+
   function ensureSwitch(){
     if (document.getElementById('langSwitch')) return;
     var box = document.createElement('div');
     box.id = 'langSwitch';
     box.setAttribute('translate','no');
-    box.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:100000;display:flex;gap:2px;' +
-      'background:rgba(20,22,30,.92);border:1px solid #333750;border-radius:8px;padding:2px;font:700 11px system-ui,sans-serif;';
+    box.style.cssText = FLOAT_CSS;
     ['bg','en'].forEach(function(l){
       var b = document.createElement('button');
       b.type = 'button';
@@ -1902,9 +1923,12 @@ button, a, .zoom-btn, .cat-row, .parts-bar-header,
       box.appendChild(b);
     });
     document.body.appendChild(box);
+    placeSwitch();
+    var ov = document.getElementById('loginOverlay');
+    if (ov) new MutationObserver(placeSwitch).observe(ov, {attributes:true, attributeFilter:['style','class']});
   }
-  if (document.body) ensureSwitch();
-  else document.addEventListener('DOMContentLoaded', ensureSwitch);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ensureSwitch);
+  else ensureSwitch();
 
   if (LANG !== 'en') return;   // Bulgarian = original strings, nothing else to do
 
